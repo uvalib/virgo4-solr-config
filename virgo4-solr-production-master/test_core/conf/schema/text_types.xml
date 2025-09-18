@@ -86,7 +86,6 @@
     <filter class="solr.CJKBigramFilterFactory" outputUnigrams="true" /> 
     <filter class="solr.DecimalDigitFilterFactory"/>
     <filter class="solr.KeywordRepeatFilterFactory"/>
-      &stemmer;
     <filter class="solr.RemoveDuplicatesTokenFilterFactory"/> 
   </analyzer>
 </fieldType>
