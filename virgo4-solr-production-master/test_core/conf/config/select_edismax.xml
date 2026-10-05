@@ -9,7 +9,8 @@
   lccn_lccn^100
   identifier_e^100
   alternate_id_str^100
-  call_number_tl^100
+  call_number_tl^10
+  lc_call_number_e^100
   title_t^10
   title_tl^15
   title_tp^12
@@ -34,7 +35,8 @@
   lccn_lccn^100
   identifier_e^100
   alternate_id_str^100
-  call_number_tl^100
+  call_number_tl^10
+  lc_call_number_e^100
   title_t^10
   title_tl^15
   title_tp^12
@@ -58,6 +60,7 @@
   issn_e^100
   upc_e^100
   lccn_lccn^100
+  lc_call_number_e^100
   call_number_tl
   title_t^10
   title_tl^15
@@ -320,7 +323,7 @@
   lccn_lccn
   identifier_e
   alternate_id_str
-  call_number_tl
+  lc_call_number_e
 </str>
 <str name="identifier_pf">
   id
@@ -332,7 +335,7 @@
   lccn_lccn
   identifier_e
   alternate_id_str
-  call_number_tl
+  lc_call_number_e
 </str>
 
 <str name="fulltext_qf">
