@@ -323,6 +323,7 @@
   lccn_lccn
   identifier_e
   alternate_id_str
+  call_number_tl
   lc_call_number_e
 </str>
 <str name="identifier_pf">
@@ -335,6 +336,7 @@
   lccn_lccn
   identifier_e
   alternate_id_str
+  call_number_tl
   lc_call_number_e
 </str>
 
