@@ -20,9 +20,26 @@
 -->
 
 <fieldType name="lccn" class="solr.TextField">
-     <analyzer>
+     <!-- unchanged, so existing index terms stay valid -->
+     <analyzer type="index">
          <tokenizer class="solr.KeywordTokenizerFactory"/>
          <filter class="edu.umich.lib.solr_filters.LCCNNormalizerFilterFactory"/>
+     </analyzer>
+     <!-- Keyword searches send the whole query string here (edismax sow=false). Only produce a term
+          when the query is a well-formed LCCN, so "x-ray science" no longer becomes the term "x".
+          The prefix is dropped because the index has never stored LCCN prefixes. -->
+     <analyzer type="query">
+         <tokenizer class="solr.KeywordTokenizerFactory"/>
+         <filter class="edu.umich.lib.solr_filters.LCCNNormalizerFilterFactory"/>
+         <filter class="solr.PatternReplaceFilterFactory"
+                 pattern="^[a-z]{0,3}([0-9]{8}(?:[0-9]{2})?)$" replacement="$1" replace="first"/>
+         <filter class="solr.PatternReplaceFilterFactory"
+                 pattern="^(?![0-9]{8}(?:[0-9]{2})?$).*$" replacement="" replace="first"/>
+         <filter class="solr.LengthFilterFactory" min="1" max="64"/>
+     </analyzer>
+     <!-- keep wildcard/regex queries on the raw term, as now -->
+     <analyzer type="multiterm">
+         <tokenizer class="solr.KeywordTokenizerFactory"/>
      </analyzer>
 </fieldType>
 
